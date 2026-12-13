@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two reviewers’ labels and inspect the text behind each disagreement.">
+  <meta name="color-scheme" content="light">
+  <title>Label Agreement</title>
+  <link rel="icon" type="image/png" href="./mark.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to report</a>
+  <header class="masthead">
+    <div class="shell topbar">
+      <span class="brand"><img src="./mark.png" width="28" height="28" alt="">Label Agreement</span>
+      <a class="source-link" href="https://github.com/KaliutaKseniia/label-agreement">Source code <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <header class="intro">
+      <div>
+        <h1>Agreement overview</h1>
+        <p>Find the texts that two reviewers labeled differently.</p>
+      </div>
+      <button type="button" class="primary" id="import">Import CSV <span aria-hidden="true">↑</span></button>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+    </header>
+
+    <div class="dataset-bar">
+      <div class="dataset-name"><span class="file-icon" aria-hidden="true"></span><span id="dataset" role="status">Loading sample…</span></div>
+      <div class="dataset-actions">
+        <button type="button" class="text-button" id="reset" hidden>Use sample</button>
+        <details>
+          <summary>CSV format</summary>
+          <div class="format-note">
+            <strong>One row per item</strong>
+            <p>Include <code>id</code>, <code>text</code>, <code>reviewer_a</code> and <code>reviewer_b</code>. Give each item a unique ID and both labels.</p>
+            <p>The file is processed in this tab. <a href="./sample.csv" download>Download sample CSV</a></p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <noscript><p>Enable JavaScript to calculate agreement and inspect examples.</p></noscript>
+
+    <div id="report" hidden>
+      <dl class="metrics" aria-label="Agreement metrics">
+        <div><dt>Paired items</dt><dd id="count"></dd><dd class="metric-note" id="label-count"></dd></div>
+        <div><dt>Observed agreement</dt><dd id="observed"></dd><dd class="metric-note" id="match-count"></dd></div>
+        <div><dt>Disagreements</dt><dd id="differences"></dd><dd class="metric-note">Items with different labels</dd></div>
+        <div><dt>Cohen’s κ</dt><dd id="kappa"></dd><dd class="metric-note" id="kappa-note"></dd></div>
+      </dl>
+
+      <div class="workspace">
+        <section class="panel matrix-panel" aria-labelledby="matrix-heading">
+          <div class="panel-head">
+            <h2 id="matrix-heading">Label matrix</h2>
+            <p>Rows show reviewer A. Columns show reviewer B.</p>
+          </div>
+          <div class="matrix-controls" id="matrix-controls" hidden>
+            <label>Reviewer A labels <select id="row-group"></select></label>
+            <label>Reviewer B labels <select id="column-group"></select></label>
+          </div>
+          <div class="matrix-scroll">
+            <table class="matrix" id="matrix" aria-label="Number of items for each pair of labels"></table>
+          </div>
+          <div class="matrix-key">
+            <span><i class="swatch match"></i>Same label</span><span><i class="swatch different"></i>Different labels</span>
+          </div>
+          <p class="matrix-hint">Select a count to read the items in that cell.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="examples-heading" id="examples">
+          <div class="panel-head">
+            <h2 id="examples-heading" tabindex="-1">Review items</h2>
+            <div class="filters" role="group" aria-label="Items to review">
+              <button type="button" id="show-different" aria-pressed="true">Disagreements</button>
+              <button type="button" id="show-all" aria-pressed="false">All items</button>
+            </div>
+          </div>
+          <div id="active-pair" class="active-pair" hidden>
+            <span id="pair-name"></span><button type="button" class="text-button" id="clear-pair">Clear selection</button>
+          </div>
+          <p class="visually-hidden" id="review-status" role="status"></p>
+          <ul id="items" class="items"></ul>
+          <p class="empty" id="empty" hidden>Both reviewers chose the same label for every item.</p>
+          <div class="pager">
+            <span id="page-range"></span>
+            <div>
+              <button type="button" id="previous" aria-label="Previous page">←</button>
+              <button type="button" id="next" aria-label="Next page">→</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

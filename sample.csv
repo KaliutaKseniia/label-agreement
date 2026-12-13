@@ -1,0 +1,25 @@
+id,text,reviewer_a,reviewer_b
+SUP-001,My parcel was sent back before it reached me. Can you send it again?,Delivery,Returns
+SUP-002,I see two charges for the same order.,Billing,Billing
+SUP-003,The reset link expired before I could sign in.,Account,Account
+SUP-004,I ordered the wrong size. How do I send it back?,Returns,Returns
+SUP-005,The tracking status has been stuck since Monday.,Delivery,Delivery
+SUP-006,I mailed the shoes back. When will the refund reach my card?,Returns,Billing
+SUP-007,I would like to update my sign-in email.,Account,Account
+SUP-008,Could you send a receipt for my last payment?,Billing,Billing
+SUP-009,Can I exchange unopened headphones for another color?,Returns,Returns
+SUP-010,"I will be out on Thursday, so could you deliver on Friday instead?",Delivery,Delivery
+SUP-011,"I got store credit for a return, but I asked for a card refund.",Billing,Returns
+SUP-012,How do I sign out of my account on an old tablet?,Account,Account
+SUP-013,The delivery photo shows a different building.,Delivery,Delivery
+SUP-014,Where can I print the return shipping label?,Returns,Returns
+SUP-015,My plan renewed under an old login. Which account was charged?,Account,Billing
+SUP-016,Why is this invoice in a different currency?,Billing,Billing
+SUP-017,Can I use another box for my exchange?,Returns,Returns
+SUP-018,My name is misspelled on my profile.,Account,Account
+SUP-019,"Tracking says ""return to sender"". Where is my parcel now?",Delivery,Returns
+SUP-020,A discount shown at checkout is missing from my receipt.,Billing,Billing
+SUP-021,The replacement costs less. Where does the difference go?,Returns,Billing
+SUP-022,Does someone need to sign for this delivery?,Delivery,Delivery
+SUP-023,How do I remove an old address from my profile?,Account,Account
+SUP-024,Could you correct the company name on the invoice?,Billing,Billing
